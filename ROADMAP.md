@@ -218,8 +218,8 @@ Target `ongoing` · ongoing · 4 open · 23 shipped · `#########.` 85%
 | **SC-58** — `cmd/segcheck` tests | high | M | tests,cli | shipped `0.1.1` |
 | **SC-71** — The untested helpers behind the findings | high | M | tests | shipped `0.2.0` |
 | **SC-78** — Coverage to the practical ceiling, and a gate that holds it | high | L | tests,project | shipped `0.2.0` |
-| **SC-108** — The cask's quarantine hook in the install-steps DSL | high | S | project | done, unreleased |
-| **SC-109** — `brew install --cask` on macOS runners | high | S | project | done, unreleased |
+| **SC-108** — The cask's quarantine hook in the install-steps DSL | high | S | project | shipped `0.5.1` |
+| **SC-109** — `brew install --cask` on macOS runners | high | S | project | shipped `0.5.1` |
 | **SC-32** — Homebrew tap upload | med | S | release | shipped `0.1.1` |
 | **SC-34** — Backlog and roadmap tooling | med | M | project | shipped `0.1.1` |
 | **SC-47** — SBOM and signed artefacts | med | M | release | shipped `0.1.1` |

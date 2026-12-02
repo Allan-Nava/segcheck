@@ -7,6 +7,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-02
+
+The Homebrew cask's quarantine hook moves to the install-steps DSL Homebrew now asks for
+(SC-108), and `brew install --cask` is checked on arm64 and Intel macOS runners (SC-109) —
+which is how the new hook was proven on real Homebrew before this tag.
+
 ### Added
 
 - **`brew install --cask` checked on macOS runners** (SC-109). `brew.yml` installs the cask on
@@ -1532,6 +1538,7 @@ compares the media against the manifest's claims.
   stream: all three come back clean, with durations matching to +0.00% and coded
   resolutions read from the bitstream.
 
+[0.5.1]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.5.1
 [0.5.0]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.3.0

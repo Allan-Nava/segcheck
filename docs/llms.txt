@@ -1,4 +1,4 @@
-# segcheck 0.5.0
+# segcheck 0.5.1
 
 > segcheck downloads HLS and DASH media segments, parses their bytes and compares the media against the manifest's claims: timeline gaps, coded resolution, real duration, measured bitrate, rendition alignment. One static Go binary, zero dependencies.
 

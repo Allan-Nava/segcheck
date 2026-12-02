@@ -993,7 +993,7 @@ checks roadmap and blocks nothing.
   `on_macos`, the staged path as Homebrew's `{{staged_path}}` token, and `must_succeed:
   false`, since `run` defaults to failing the install and a strip that fails must leave a
   working install rather than none.
-  <!-- sc: prio=high size=S labels=project ver=unreleased -->
+  <!-- sc: prio=high size=S labels=project ver=0.5.1 -->
 - [x] **SC-109 — `brew install --cask` on macOS runners**: the only authority on whether
   the cask works is Homebrew, and nobody maintaining this has a Mac at hand. `brew.yml`
   installs it on `macos-15` (arm64) and `macos-15-intel` and asserts the two things SC-65
@@ -1003,7 +1003,7 @@ checks roadmap and blocks nothing.
   renders the cask, `scripts/brew_splice_hook.sh` puts its install hook into the published
   cask (whose URLs and checksums are real), and that is what gets installed. The splice
   fails unless each side has exactly one hook block, tested in CI.
-  <!-- sc: prio=high size=S labels=project ver=unreleased -->
+  <!-- sc: prio=high size=S labels=project ver=0.5.1 -->
 - [x] **SC-34 — Backlog and roadmap tooling**: `scripts/backlog.sh` lints this
   file and regenerates [ROADMAP.md](ROADMAP.md) from it, with a CI gate that
   fails on a stale roadmap or a malformed item. Zero-dep, POSIX sh and awk.
