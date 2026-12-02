@@ -1,0 +1,98 @@
+name: Brew
+
+# SC-109: the only authority on whether `brew install --cask` works is `brew install --cask`,
+# and it runs here, on macOS runners, because nobody maintaining this has a Mac at hand.
+#
+# Two jobs, for the two questions:
+#
+#   * published — the cask in Allan-Nava/homebrew-tap, installed exactly as a user would:
+#     after every release, weekly (a tap rots on its own: a Homebrew policy change, a
+#     deleted asset), and on demand.
+#   * config — the cask the *current* .goreleaser.yaml would publish, before any release.
+#     A snapshot release renders it, and its install hook is spliced into the published
+#     cask, whose URLs and checksums are real; then that cask is installed. This is how a
+#     change to the hook (SC-108 moved it to Homebrew's install-steps DSL) is proven on
+#     real Homebrew before a tag ships it to everyone.
+#
+# Both assert the two things SC-65 exists for: the binary runs (an ad-hoc signed binary
+# still in quarantine dies on SIGKILL, exit 137, with no output), and it carries no
+# com.apple.quarantine attribute.
+#
+# Lessons carried over from pqprobe's brew.yml rather than rediscovered:
+#   * Homebrew 6+ ignores an untrusted third-party tap in a headless run and installs
+#     nothing: HOMEBREW_NO_REQUIRE_TAP_TRUST.
+#   * A retired runner label does not fail, it queues for ever: arm64 is macos-15, Intel
+#     macos-15-intel.
+
+on:
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [".goreleaser.yaml", ".github/workflows/brew.yml"]
+  pull_request:
+    paths: [".goreleaser.yaml", ".github/workflows/brew.yml"]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+  HOMEBREW_NO_INSTALL_CLEANUP: "1"
+  HOMEBREW_NO_ANALYTICS: "1"
+  HOMEBREW_NO_REQUIRE_TAP_TRUST: "1"
+
+jobs:
+  published:
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: brew install --cask
+        run: brew install --cask Allan-Nava/tap/segcheck
+      - name: It runs and is not quarantined
+        run: sh scripts/brew_assert.sh
+
+  config:
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+      - name: Render the cask this config would publish
+        uses: goreleaser/goreleaser-action@v6
+        with:
+          version: "~> v2"
+          args: release --snapshot --clean --skip=docker,publish,sign,sbom,announce,validate
+      - name: Splice its install hook into the published cask
+        run: |
+          set -eu
+          brew tap Allan-Nava/tap
+          tapped="$(brew --repository Allan-Nava/tap)/Casks/segcheck.rb"
+          sh scripts/brew_splice_hook.sh dist/homebrew/Casks/segcheck.rb "$tapped"
+          echo "--- the cask that will be installed"
+          cat "$tapped"
+      - name: brew install --cask
+        run: brew install --cask Allan-Nava/tap/segcheck
+      - name: It runs and is not quarantined
+        run: sh scripts/brew_assert.sh

@@ -7,6 +7,14 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **`brew install --cask` checked on macOS runners** (SC-109). `brew.yml` installs the cask on
+  arm64 and Intel macOS and asserts that `segcheck version` runs and that the binary carries
+  no quarantine attribute: after each release and weekly for the published cask, and on a
+  change to `.goreleaser.yaml` for the cask that change would publish, spliced into the
+  published one so it installs real binaries before any tag.
+
 ### Fixed
 
 - **The Homebrew cask's quarantine hook, in the DSL Homebrew now wants** (SC-108). GoReleaser

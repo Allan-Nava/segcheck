@@ -263,6 +263,10 @@ jobs:
       # closes live issues.
       - name: The issue planner
         run: sh scripts/backlog_issues_test.sh
+      # brew.yml installs the cask this splice produces (SC-109): a splice that matched
+      # nothing would install the old hook and still go green.
+      - name: The cask hook splice
+        run: sh scripts/brew_splice_hook_test.sh
 
   govulncheck:
     runs-on: ubuntu-latest

@@ -6,7 +6,7 @@
 > of truth for planned work. Regenerate it with `scripts/backlog.sh roadmap`
 > after editing the backlog — CI fails when the two disagree.
 
-**108 items · 92 shipped · 16 open · 13 milestones.**
+**109 items · 93 shipped · 16 open · 13 milestones.**
 
 ## At a glance
 
@@ -24,7 +24,7 @@
 | **M12** — Colour, HDR and the codec string | `v0.7.0` | later | `#####.....` 50% | 3 | 3 |
 | **M13** — Audio, past the sanity check | `v0.8.0` | later | `#####.....` 50% | 3 | 3 |
 | **M8** — Container image and supply chain | `v0.1.1` | shipped | `##########` 100% | 0 | 5 |
-| **M7** — Project and release | `ongoing` | ongoing | `########..` 85% | 4 | 22 |
+| **M7** — Project and release | `ongoing` | ongoing | `#########.` 85% | 4 | 23 |
 
 ## Next up
 
@@ -205,7 +205,7 @@ Target `v0.1.1` · shipped · 0 open · 5 shipped · `##########` 100%
 
 ### M7 — Project and release
 
-Target `ongoing` · ongoing · 4 open · 22 shipped · `########..` 85%
+Target `ongoing` · ongoing · 4 open · 23 shipped · `#########.` 85%
 
 | Item | Priority | Size | Labels | Status |
 |---|---|---|---|---|
@@ -219,6 +219,7 @@ Target `ongoing` · ongoing · 4 open · 22 shipped · `########..` 85%
 | **SC-71** — The untested helpers behind the findings | high | M | tests | shipped `0.2.0` |
 | **SC-78** — Coverage to the practical ceiling, and a gate that holds it | high | L | tests,project | shipped `0.2.0` |
 | **SC-108** — The cask's quarantine hook in the install-steps DSL | high | S | project | done, unreleased |
+| **SC-109** — `brew install --cask` on macOS runners | high | S | project | done, unreleased |
 | **SC-32** — Homebrew tap upload | med | S | release | shipped `0.1.1` |
 | **SC-34** — Backlog and roadmap tooling | med | M | project | shipped `0.1.1` |
 | **SC-47** — SBOM and signed artefacts | med | M | release | shipped `0.1.1` |
@@ -249,4 +250,4 @@ Target `ongoing` · ongoing · 4 open · 22 shipped · `########..` 85%
 | `tests` | 14 | 1 |
 | `delivery` | 6 | 0 |
 | `output` | 5 | 0 |
-| `project` | 8 | 0 |
+| `project` | 9 | 0 |
