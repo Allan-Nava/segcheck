@@ -7,6 +7,15 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- **The Homebrew cask's quarantine hook, in the DSL Homebrew now wants** (SC-108). GoReleaser
+  deprecated the Ruby `install` hook the cask used to strip `com.apple.quarantine` (SC-65),
+  and `goreleaser check` failed the CI on it. The hook is now an `install_steps` block —
+  `run "/usr/bin/xattr"` inside `on_macos`, with `must_succeed: false` so a strip that
+  fails leaves a working install rather than a failed one. Same effect on the installed
+  binary; it takes a Homebrew recent enough to read `postflight_steps`.
+
 ## [0.5.0] - 2026-12-02
 
 Integration: segcheck's verdict reaches the places a stream is watched from rather than a

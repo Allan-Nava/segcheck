@@ -131,15 +131,21 @@ homebrew_casks:
     # HOMEBREW_NO_QUARANTINE — whereas `-d` exits 1 with "No such xattr", and a
     # postflight that fails on a clean install is worse than the problem it fixes.
     #
-    # `.exit_status.zero?` rather than `== 0`: `brew style` runs RuboCop over the tap
-    # and Style/NumericPredicate fails the audit on the comparison. The cask is
-    # generated from here, so correcting it in the tap by hand lasts until the next
-    # release overwrites it.
+    # SC-108: written in Homebrew's declarative install-steps DSL (`install_steps`,
+    # rendered as `postflight_steps`), not Ruby. GoReleaser deprecated the Ruby
+    # `install` hook in v2.19 and `goreleaser check` fails on it, and the steps DSL
+    # takes no arbitrary Ruby: the old `xattr -h` probe becomes `on_macos`, the one
+    # place /usr/bin/xattr exists. `{{ .StagedPath }}` renders Homebrew's own
+    # `{{staged_path}}` token, which the `run` step expands inside `args`.
+    # `must_succeed: false` because `run` defaults to true (Homebrew's
+    # Library/Homebrew/install_steps.rb): even with `-dr`, a strip that fails for a
+    # reason nobody foresaw must leave a working install with a quarantined binary,
+    # not a failed install.
     hooks:
       post:
-        install: |
-          if system_command("/usr/bin/xattr", args: ["-h"]).exit_status.zero?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/segcheck"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/segcheck"], must_succeed: false
           end
 
 changelog:
