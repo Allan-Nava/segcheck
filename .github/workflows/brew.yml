@@ -23,6 +23,10 @@ name: Brew
 #     nothing: HOMEBREW_NO_REQUIRE_TAP_TRUST.
 #   * A retired runner label does not fail, it queues for ever: arm64 is macos-15, Intel
 #     macos-15-intel.
+#   * The runner images ship whatever Homebrew they were built with, and macos-15-intel's
+#     was too old to read `zap :not_required`, which GoReleaser writes into every cask.
+#     A user's `brew install` updates Homebrew first; with HOMEBREW_NO_AUTO_UPDATE set (so
+#     a run does not update twice) that is an explicit `brew update` step here.
 
 on:
   workflow_run:
@@ -59,6 +63,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: brew update, as a user's install would
+        run: brew update && brew --version
       - name: brew install --cask
         run: brew install --cask Allan-Nava/tap/segcheck
       - name: It runs and is not quarantined
@@ -92,6 +98,8 @@ jobs:
           sh scripts/brew_splice_hook.sh dist/homebrew/Casks/segcheck.rb "$tapped"
           echo "--- the cask that will be installed"
           cat "$tapped"
+      - name: brew update, as a user's install would
+        run: brew update && brew --version
       - name: brew install --cask
         run: brew install --cask Allan-Nava/tap/segcheck
       - name: It runs and is not quarantined
