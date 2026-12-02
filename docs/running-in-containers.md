@@ -129,6 +129,24 @@ stream. Ship the findings instead: parse the JSON, or wait for the Prometheus
 Use `--exit-on bad` only where a non-zero exit is genuinely what you want to
 signal — a CI job gating a release on a stream being sane.
 
+### Reading the verdict from the Pod
+
+Add `--summary-file=/dev/termination-log` to the args and the run's verdict — worst
+status, counts, the problems worst first — lands in the Pod's status as its
+termination message, which Kubernetes keeps up to 4096 bytes, the size segcheck
+bounds it to (SC-107):
+
+```sh
+kubectl get pod -l job-name=<job> \
+  -o jsonpath='{.items[0].status.containerStatuses[0].state.terminated.message}'
+```
+
+Whatever supervises the job reads it the same way, with `get` on Pods and no
+access to their logs; the Pod never writes to the API. The log still holds the
+full `--output` report. This is how
+[streamprobe-operator](https://github.com/Allan-Nava/streamprobe-operator) runs
+segcheck, one CronJob per stream it watches.
+
 ## Cost
 
 Each run downloads `renditions × segments` segments plus one initialisation

@@ -114,6 +114,8 @@ Output:
   --baseline FILE     compare against a saved --output json run and report what
                       changed: a rung that lost bitrate, a rendition that went
                       away, a check that was clean before
+  --summary-file FILE also write the verdict as compact JSON (worst status, counts,
+                      the problems worst first) of at most 4096 bytes to FILE
 
 Exit status is 0 whenever the check ran, findings or not — a check that ran is a
 success. Use --exit-on to gate CI on the result.
@@ -132,6 +134,11 @@ leave it unset and the payload goes to stdout, so it can be inspected or piped
 somewhere else. The webhook is never a flag: it is a credential, and a flag lands
 in shell history and in the CI log of every run.
 
+--summary-file is for a supervisor: 4096 bytes is what Kubernetes keeps of a
+container's termination message, so in a Pod --summary-file /dev/termination-log
+hands the verdict to whatever reads the Pod's status, with no log access. The
+problems that do not fit are counted, never silently dropped.
+
 A single run says whether a stream is bad; it cannot say whether it got worse.
 --baseline turns segcheck into a regression gate: the diff arrives as ordinary
 findings on a "baseline" check, so it renders in every format and --exit-on gates
@@ -148,6 +155,7 @@ Examples:
   segcheck check https://cdn.example/master.m3u8 --output json > baseline.json
   segcheck check https://cdn.example/master.m3u8 --baseline baseline.json --exit-on bad
   segcheck check https://cdn.example/master.m3u8 --exit-on bad
+  segcheck check https://cdn.example/live.m3u8 --summary-file /dev/termination-log
   segcheck check https://cdn.example/live.m3u8 --watch 2m --exit-on bad
   segcheck check https://cdn.example/ll.m3u8 --parts 2
   segcheck check https://cdn.example/master.m3u8 --profile apple
@@ -240,6 +248,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	noColor := fs.Bool("no-color", false, "")
 	exitOn := fs.String("exit-on", "", "")
 	baselineFile := fs.String("baseline", "", "")
+	summaryFile := fs.String("summary-file", "", "")
 	fs.Var(headers, "header", "")
 	fs.Var((*popFlag)(&opts.POPs), "pop", "")
 
@@ -343,6 +352,20 @@ func run(args []string, stdout, stderr io.Writer) int {
 			finding.Worst(res.Findings), len(res.Findings))
 	default:
 		fmt.Fprint(stdout, output.Text(res, useColor(*noColor)))
+	}
+
+	// The verdict for a supervisor rather than a person (SC-107): written on top of whatever
+	// --output produced, so the Pod's log keeps the full report and its termination message
+	// the summary. Failing to write it is segcheck failing to do what it was told.
+	if *summaryFile != "" {
+		b, err := output.Summary(res, version, output.SummaryLimit)
+		if err == nil {
+			err = os.WriteFile(*summaryFile, b, 0o644)
+		}
+		if err != nil {
+			fmt.Fprintf(stderr, "segcheck: --summary-file %s: %v\n", *summaryFile, err)
+			return 1
+		}
 	}
 
 	if *exitOn != "" {

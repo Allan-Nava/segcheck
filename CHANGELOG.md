@@ -9,6 +9,15 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **`--summary-file FILE`: the verdict for a supervisor** (SC-107). On top of the chosen
+  `--output`, segcheck writes the run's verdict as compact JSON — worst status, counts per
+  status, segments sampled, and the problems worst first — in at most 4096 bytes, the size
+  of a Kubernetes termination message. In a Pod, `--summary-file /dev/termination-log`
+  puts it in the Pod's status, where an operator reads it with no access to logs; that is
+  how streamprobe-operator runs segcheck per stream. A message is capped at 200 bytes, the
+  problems that do not fit are counted in `omitted`, and a file that cannot be written
+  exits 1.
+
 - **A pointer to latencyprobe for low-latency delivery** (SC-106). segcheck reads
   the low-latency playlist tags and compares parts with segments, but never issues
   `_HLS_msn`, `_HLS_part` or `_HLS_skip` requests. The README, the page and

@@ -16,6 +16,7 @@ import (
 
 	"github.com/Allan-Nava/segcheck/internal/finding"
 	"github.com/Allan-Nava/segcheck/internal/media/mediatest"
+	"github.com/Allan-Nava/segcheck/internal/output"
 )
 
 // The CLI carries the invariant the README leads with — exit 0 whenever the
@@ -624,5 +625,44 @@ func TestRun_AnUnreadableBaselineIsAUsageError(t *testing.T) {
 	}
 	if !strings.Contains(errOut, "--baseline") {
 		t.Errorf("stderr does not name the flag to fix:\n%s", errOut)
+	}
+}
+
+// ---------- --summary-file (SC-107) ----------
+
+// The verdict for whatever runs segcheck in a Pod: the file is the termination message, read
+// back from the Pod's status. It comes on top of the normal output, whatever its format.
+func TestRun_SummaryFileHoldsTheVerdict(t *testing.T) {
+	dirty := origin(t, 4, 2)
+	path := filepath.Join(t.TempDir(), "termination-log")
+	code, out, errOut := exec(t, "check", dirty, "--segments", "4", "--output", "markdown", "--summary-file", path)
+	if code != 0 {
+		t.Fatalf("exit %d: %s", code, errOut)
+	}
+	if !strings.Contains(out, "|") {
+		t.Errorf("the chosen output is still written: %q", out)
+	}
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(b) > output.SummaryLimit {
+		t.Errorf("%d bytes, over %d", len(b), output.SummaryLimit)
+	}
+	var s output.SummaryReport
+	if err := json.Unmarshal(b, &s); err != nil {
+		t.Fatalf("not JSON: %v\n%s", err, b)
+	}
+	if s.Worst != finding.BAD || len(s.Problems) == 0 || s.Problems[0].Status != finding.BAD {
+		t.Errorf("the planted gap must be the verdict: %+v", s)
+	}
+}
+
+// Asked to write the verdict and unable to: segcheck failed to do what it was told.
+func TestRun_AnUnwritableSummaryFileExitsOne(t *testing.T) {
+	clean := origin(t, 4, 0)
+	code, _, errOut := exec(t, "check", clean, "--segments", "4", "--summary-file", filepath.Join(t.TempDir(), "no", "such", "dir"))
+	if code != 1 || !strings.Contains(errOut, "--summary-file") {
+		t.Fatalf("exit %d, stderr %q", code, errOut)
 	}
 }

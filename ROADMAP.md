@@ -6,7 +6,7 @@
 > of truth for planned work. Regenerate it with `scripts/backlog.sh roadmap`
 > after editing the backlog — CI fails when the two disagree.
 
-**106 items · 90 shipped · 16 open · 13 milestones.**
+**107 items · 91 shipped · 16 open · 13 milestones.**
 
 ## At a glance
 
@@ -18,7 +18,7 @@
 | **M4** — Everything that is not the video track | `v0.3.0` | shipped | `##########` 100% | 0 | 14 |
 | **M5** — Live and delivery | `v0.4.0` | shipped | `##########` 100% | 0 | 6 |
 | **M9** — Wallclock and DVR correctness | `v0.4.0` | shipped | `##########` 100% | 0 | 5 |
-| **M6** — Integration | `v0.5.0` | later | `#######...` 67% | 2 | 4 |
+| **M6** — Integration | `v0.5.0` | later | `#######...` 71% | 2 | 5 |
 | **M10** — Authoring-spec conformance | `v0.5.0` | later | `######....` 60% | 2 | 3 |
 | **M11** — Content protection, in depth | `v0.6.0` | later | `######....` 60% | 2 | 3 |
 | **M12** — Colour, HDR and the codec string | `v0.7.0` | later | `#####.....` 50% | 3 | 3 |
@@ -129,7 +129,7 @@ Target `v0.4.0` · shipped · 0 open · 5 shipped · `##########` 100%
 
 ### M6 — Integration
 
-Target `v0.5.0` · later · 2 open · 4 shipped · `#######...` 67%
+Target `v0.5.0` · later · 2 open · 5 shipped · `#######...` 71%
 
 | Item | Priority | Size | Labels | Status |
 |---|---|---|---|---|
@@ -139,6 +139,7 @@ Target `v0.5.0` · later · 2 open · 4 shipped · `#######...` 67%
 | **SC-28** — Slack output | med | S | output,integration | shipped `0.5.0` |
 | **SC-29** — GitHub Action | med | S | integration | shipped `0.5.0` |
 | **SC-41** — Baseline diff | med | M | cli,output | shipped `0.5.0` |
+| **SC-107** — A verdict for a supervisor | med | S | integration,cli | done, unreleased |
 
 ### M10 — Authoring-spec conformance
 
@@ -241,9 +242,9 @@ Target `ongoing` · ongoing · 4 open · 21 shipped · `########..` 84%
 | `check` | 47 | 10 |
 | `parser` | 45 | 8 |
 | `release` | 10 | 2 |
-| `cli` | 8 | 1 |
+| `cli` | 9 | 1 |
 | `docs` | 7 | 1 |
-| `integration` | 4 | 1 |
+| `integration` | 5 | 1 |
 | `tests` | 14 | 1 |
 | `delivery` | 6 | 0 |
 | `output` | 5 | 0 |

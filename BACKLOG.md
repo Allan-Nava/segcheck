@@ -601,6 +601,17 @@ wrong place, an ad splices two frames late, or a scrub back into the DVR window
   it actually gets — and asserts that `--exit-on bad` really fails a step, because an
   action nothing runs has already rotted.
   <!-- sc: prio=med size=S labels=integration ver=0.5.0 -->
+- [x] **SC-107 — A verdict for a supervisor**: `--summary-file FILE` writes, on top of
+  the chosen `--output`, the verdict as compact JSON — worst status, counts, segments
+  sampled, the problems worst first — bounded to 4096 bytes, which is what Kubernetes
+  keeps of a container's termination message. In a Pod, `--summary-file
+  /dev/termination-log` hands the verdict to whatever reads the Pod's status — the
+  streamprobe-operator runs segcheck as a CronJob per stream (its SP-16) and reads it
+  from there — with no log access for the reader and no API write for the Pod. Messages
+  are capped at 200 bytes so one cannot push the others out, and the problems that do not
+  fit are counted in `omitted`, so a cut list never reads as the whole one. A file that
+  cannot be written exits 1: segcheck did not do what it was told.
+  <!-- sc: prio=med size=S labels=integration,cli ver=unreleased -->
 - [ ] **SC-30 — checkfleet module**: expose these analyses as a `stream-deep`
   module in [checkfleet](https://github.com/Allan-Nava/checkfleet), sharing this
   parser rather than reimplementing it.
