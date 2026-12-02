@@ -139,7 +139,7 @@ Target `v0.5.0` · later · 2 open · 5 shipped · `#######...` 71%
 | **SC-28** — Slack output | med | S | output,integration | shipped `0.5.0` |
 | **SC-29** — GitHub Action | med | S | integration | shipped `0.5.0` |
 | **SC-41** — Baseline diff | med | M | cli,output | shipped `0.5.0` |
-| **SC-107** — A verdict for a supervisor | med | S | integration,cli | done, unreleased |
+| **SC-107** — A verdict for a supervisor | med | S | integration,cli | shipped `0.5.0` |
 
 ### M10 — Authoring-spec conformance
 
@@ -230,10 +230,10 @@ Target `ongoing` · ongoing · 4 open · 21 shipped · `########..` 84%
 | **SC-101** — A failed DVR window reports the claim, not the truth | med | M | check,delivery | shipped `0.4.0` |
 | **SC-102** — A Period behind an `xlink:href` swallows the periods after it | med | M | parser | shipped `0.4.0` |
 | **SC-103** — No reference stream carrying a discontinuity | med | M | tests | shipped `0.4.0` |
-| **SC-105** — SEO for the published page | med | S | project,docs | done, unreleased |
+| **SC-105** — SEO for the published page | med | S | project,docs | shipped `0.5.0` |
 | **SC-33** — Docs site | low | M | docs | shipped `0.1.1` |
 | **SC-50** — Brand assets | low | S | docs | shipped `0.1.1` |
-| **SC-106** — Point to latencyprobe for low-latency delivery | low | S | project,docs | done, unreleased |
+| **SC-106** — Point to latencyprobe for low-latency delivery | low | S | project,docs | shipped `0.5.0` |
 
 ## By label
 

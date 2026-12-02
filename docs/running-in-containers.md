@@ -98,7 +98,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: segcheck
-              image: ghcr.io/allan-nava/segcheck:v0.3.0
+              image: ghcr.io/allan-nava/segcheck:0.5.0
               args:
                 - check
                 - https://cdn.example/master.m3u8
@@ -115,7 +115,7 @@ spec:
                 capabilities: { drop: ["ALL"] }
 ```
 
-Pin the tag to a version rather than `latest`: a scheduled check whose behaviour
+Pin the tag to a version rather than `latest` (image tags have no `v`: `0.5.0`, not `v0.5.0`): a scheduled check whose behaviour
 changes underneath you produces findings you cannot compare against last week's.
 
 ### About `--exit-on`

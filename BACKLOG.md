@@ -611,7 +611,7 @@ wrong place, an ad splices two frames late, or a scrub back into the DVR window
   are capped at 200 bytes so one cannot push the others out, and the problems that do not
   fit are counted in `omitted`, so a cut list never reads as the whole one. A file that
   cannot be written exits 1: segcheck did not do what it was told.
-  <!-- sc: prio=med size=S labels=integration,cli ver=unreleased -->
+  <!-- sc: prio=med size=S labels=integration,cli ver=0.5.0 -->
 - [ ] **SC-30 — checkfleet module**: expose these analyses as a `stream-deep`
   module in [checkfleet](https://github.com/Allan-Nava/checkfleet), sharing this
   parser rather than reimplementing it.
@@ -975,7 +975,7 @@ checks roadmap and blocks nothing.
   whole site. Not mtime inside a work tree — a checkout stamps every file with the
   moment it ran — and where no history exists the check says so and skips rather
   than gating the build on how it was cloned.
-  <!-- sc: prio=med size=S labels=project,docs ver=unreleased -->
+  <!-- sc: prio=med size=S labels=project,docs ver=0.5.0 -->
 - [x] **SC-106 — Point to latencyprobe for low-latency delivery**: segcheck parses
   `EXT-X-SERVER-CONTROL`, `EXT-X-PART` and `EXT-X-PRELOAD-HINT` and compares the parts
   with the segments, but never makes a delivery-directive request — `_HLS_msn`,
@@ -985,7 +985,7 @@ checks roadmap and blocks nothing.
   [latencyprobe](https://github.com/Allan-Nava/latencyprobe) answers it. The README's
   low-latency paragraph and "When not to use it", the page's limits and footer, and
   `llms.txt`'s sibling list now say so, so neither tool grows the other's job.
-  <!-- sc: prio=low size=S labels=project,docs ver=unreleased -->
+  <!-- sc: prio=low size=S labels=project,docs ver=0.5.0 -->
 - [x] **SC-34 — Backlog and roadmap tooling**: `scripts/backlog.sh` lints this
   file and regenerates [ROADMAP.md](ROADMAP.md) from it, with a CI gate that
   fails on a stale roadmap or a malformed item. Zero-dep, POSIX sh and awk.

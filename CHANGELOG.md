@@ -7,6 +7,16 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
+Integration: segcheck's verdict reaches the places a stream is watched from rather than a
+terminal. It posts to Slack (SC-28), gates a GitHub workflow as an Action (SC-29), compares a
+run against a saved one so a regression is a finding (SC-41), and writes a 4 KiB summary for a
+supervisor (SC-107) — in a Kubernetes Pod that is the termination message, which is how
+streamprobe-operator runs segcheck as a CronJob per stream and reads the result without logs.
+The published page got its crawler-facing half (SC-105) and names latencyprobe for the
+low-latency delivery segcheck deliberately does not test (SC-106).
+
 ### Added
 
 - **`--summary-file FILE`: the verdict for a supervisor** (SC-107). On top of the chosen
@@ -1505,6 +1515,7 @@ compares the media against the manifest's claims.
   stream: all three come back clean, with durations matching to +0.00% and coded
   resolutions read from the bitstream.
 
+[0.5.0]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.2.0

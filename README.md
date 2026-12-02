@@ -87,7 +87,7 @@ Kubernetes `CronJob` recipes.
 ### In GitHub Actions
 
 ```yaml
-- uses: Allan-Nava/segcheck@v0.4.0
+- uses: Allan-Nava/segcheck@v0.5.0
   with:
     manifest: https://cdn.example/master.m3u8
     args: --renditions 3 --segments 4 --profile apple
@@ -106,7 +106,7 @@ file the next step can read:
 | `exit-on` | `warn`, `bad` or `error` — the gate. Empty by default, because a check that ran is a success |
 | `output` | `markdown` by default, which the job summary renders |
 | `summary` | write the report to the job summary (default `true`) |
-| `version` | a tag like `v0.4.0`, or `latest`. Pin it for a reproducible job |
+| `version` | a tag like `v0.5.0`, or `latest`. Pin it for a reproducible job |
 | → `report` | path to the report file |
 | → `exit-code` | segcheck's exit code |
 
