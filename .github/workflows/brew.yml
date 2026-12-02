@@ -90,6 +90,9 @@ jobs:
         with:
           version: "~> v2"
           args: release --snapshot --clean --skip=docker,publish,sign,sbom,announce,validate
+      # Before the splice: an update after it would pull the tap over the spliced cask.
+      - name: brew update, as a user's install would
+        run: brew update && brew --version
       - name: Splice its install hook into the published cask
         run: |
           set -eu
@@ -98,8 +101,6 @@ jobs:
           sh scripts/brew_splice_hook.sh dist/homebrew/Casks/segcheck.rb "$tapped"
           echo "--- the cask that will be installed"
           cat "$tapped"
-      - name: brew update, as a user's install would
-        run: brew update && brew --version
       - name: brew install --cask
         run: brew install --cask Allan-Nava/tap/segcheck
       - name: It runs and is not quarantined
