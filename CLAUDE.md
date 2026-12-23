@@ -6,7 +6,9 @@ binary, zero dependencies: MPEG-TS, fMP4/CMAF, H.264 and HEVC parameter sets, AD
 and MPEG audio, WebVTT and TTML, CEA-608/708 caption SEI, SCTE-35 splice sections and
 AES-128 decryption are all done in-tree with the standard library. `cmd/segcheck` is the CLI, `internal/manifest`
 reads HLS/DASH, `internal/media` reads segment bytes, `internal/analyze` runs the
-checks, `internal/finding` is the result model, `internal/output` renders.
+checks, `internal/finding` is the result model, `internal/baseline` compares a run with a
+saved one (`--baseline`), `internal/output` renders: text, JSON, markdown, metrics, Slack, and
+the `--summary-file` verdict a supervisor reads. `action.yml` is the GitHub Action.
 
 This file is the operating brief for agents working in the repo.
 [AGENTS.md](AGENTS.md) holds the same rules for other tools — when they disagree,
@@ -34,7 +36,9 @@ AGENTS.md wins and this file gets fixed.
   hunting a phantom.
 - **No secrets on the command line.** Credentials go in `--header` values the
   caller reads from the environment, never into a flag that lands in shell
-  history or a CI log. Same for future `--key` (SC-22) and webhooks (SC-28).
+  history or a CI log. A decryption key comes from `--key-file` or `--key-env` (SC-22),
+  never as a value; the Slack webhook is read only from
+  `SEGCHECK_SLACK_WEBHOOK` (SC-28).
 - **Every idea goes in `BACKLOG.md`** with a stable `SC-n` id — never a scattered
   TODO comment. After editing it, run `scripts/backlog.sh roadmap` and commit the
   regenerated `ROADMAP.md`, or CI fails. Commits and CHANGELOG entries reference
@@ -143,8 +147,10 @@ AGENTS.md wins and this file gets fixed.
   distinguishable from real traffic in access logs. Do not make it configurable
   by default.
 - **CI gates**: `gofmt` over `./cmd ./internal`, `go vet`, tests with coverage,
-  `-race`, cross-build matrix, `govulncheck`, the zero-dependency check, and
-  `scripts/backlog.sh lint` + `check`. A doc-only commit can still fail CI on a
+  `-race`, cross-build matrix, `govulncheck`, the zero-dependency check, fuzzing, the
+  smoke suite, the image and the Action, `scripts/seo.sh check`, and
+  `scripts/backlog.sh lint` + `check`. Coverage is a ratchet: `scripts/coverage.sh check`
+  fails below `scripts/coverage.floor`, and the floor is never lowered. A doc-only commit can still fail CI on a
   stale `ROADMAP.md`.
 
 - **A number the container states is not always the number.** Three codecs lie in a
@@ -232,10 +238,8 @@ Both `scripts/backlog_test.sh` (the generator and the linter) and
 `ROADMAP_FILE` point the tool at a fixture — never run a test that omits the second,
 because `roadmap` will overwrite this repository's own.
 
-Milestones: **M1/M2** shipped in v0.1.0 · **M3** codec and timing depth (v0.2.0,
-in flight) · **M4** audio, captions, subtitles, ad signalling (v0.3.0) · **M5**
-live and delivery (v0.4.0) · **M6** integration (v0.5.0) · **M7** project and
-release (ongoing). Ids are stable forever: retire an item by marking it done,
+Milestones and their state are in `BACKLOG.md` and `ROADMAP.md`, not here: a copy goes stale
+at the next release. Ids are stable forever: retire an item by marking it done,
 never by deleting it and reusing the number.
 
 ## Pointers
@@ -254,7 +258,9 @@ never by deleting it and reusing the number.
   manifest load, rendition pick, segment fan-out
 - `docs/index.html` — the GitHub Pages site
   (<https://allan-nava.github.io/segcheck/>), one self-contained static page
-  with inline CSS/JS and no external request at render time; brand assets are
+  with inline CSS/JS and no external request at render time. `sitemap.xml`, `robots.txt` and
+  `llms.txt` beside it are generated from the page by `scripts/seo.sh render`, never edited
+  (SC-105); brand assets are
   hand-written SVG in `docs/assets/`, PNGs are renders of them. A check, flag or
   default that changes moves the page in the same commit as the README row
 - `.goreleaser.yaml` — release build. The Homebrew cask has published to
@@ -262,8 +268,13 @@ never by deleting it and reusing the number.
   `HOMEBREW_TAP_TOKEN` secret; a release after that fine-grained PAT expires
   publishes its archives and image and then fails at that step. The darwin
   binaries are ad-hoc signed, not notarised, so the cask strips
-  `com.apple.quarantine` in a `postflight` (SC-65) — without it Gatekeeper kills
-  the installed binary on sight, silently, with exit 137. SC-94 is the real fix
+  `com.apple.quarantine` (SC-65) — without it Gatekeeper kills the installed binary on
+  sight, silently, with exit 137. The hook is written in Homebrew's `install_steps` DSL with
+  `must_succeed: false` (SC-108); do not go back to a `postflight`, which Homebrew deprecated.
+  SC-94 is the real fix
+- `.github/workflows/brew.yml` installs the cask on macOS runners, before and after a release
+  (SC-109). `brew update` comes first, before the splice: the runners' preinstalled Homebrew is
+  too old for the DSL
 - Related: [checkfleet](https://github.com/Allan-Nava/checkfleet) — the
   manifest-level and fleet-level checker segcheck deliberately does not
   duplicate (SC-30 exposes these analyses there as a `stream-deep` module)
@@ -272,7 +283,7 @@ never by deleting it and reusing the number.
 
 ## graphify
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+The graph lives in `graphify-out/`, which is not in the repository and may not exist on this machine: when it is missing, read the sources, or build it with `graphify build .`.
 
 Rules:
 - For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
