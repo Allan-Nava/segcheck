@@ -2,5 +2,25 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "One PR for all the GitHub Actions",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepTypes": [
+        "action"
+      ],
+      "groupName": "github actions"
+    },
+    {
+      "description": "One PR for the Go toolchain, in the workflows and in the Dockerfile",
+      "matchPackageNames": [
+        "go",
+        "golang"
+      ],
+      "groupName": "go toolchain"
+    }
   ]
 }

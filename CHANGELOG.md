@@ -7,6 +7,14 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+
+- **Built and tested with Go 1.27**, and GitHub Actions on Node 24: `checkout` and `setup-go`
+  v7, `configure-pages` v6, `deploy-pages` and `upload-pages-artifact` v5, Docker's `login` and
+  `setup-buildx` v4, `build-push` v7. Building from source still needs only Go 1.25, which the
+  build matrix now checks by reading `go.mod`.
+- Renovate opens one PR for all the actions and one for the Go toolchain, instead of one each.
+
 ## [0.5.1] - 2026-12-02
 
 The Homebrew cask's quarantine hook moves to the install-steps DSL Homebrew now asks for

@@ -36,7 +36,7 @@ jobs:
       # last commit that touched docs/index.html, and a depth-1 clone has no
       # history to read — the gate would skip silently and pass on a stale date,
       # which is the failure it exists to catch.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -46,9 +46,9 @@ jobs:
       - name: The SEO files agree with the page
         run: sh scripts/seo.sh check
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
