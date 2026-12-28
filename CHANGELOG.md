@@ -7,6 +7,11 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-28
+
+The same segcheck, built with a Go that still gets security fixes: the 0.5.1 binaries and image
+came out of Go 1.25, which stopped getting them when Go 1.27 was released.
+
 ### Changed
 
 - **Built and tested with Go 1.27**, and GitHub Actions on Node 24: `checkout` and `setup-go`
@@ -1546,6 +1551,7 @@ compares the media against the manifest's claims.
   stream: all three come back clean, with durations matching to +0.00% and coded
   resolutions read from the bitstream.
 
+[0.5.2]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.5.2
 [0.5.1]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.5.1
 [0.5.0]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Allan-Nava/segcheck/releases/tag/v0.4.0
